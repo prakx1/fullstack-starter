@@ -1,0 +1,28 @@
+# Project-scoped Codex settings. Codex loads this file only after you trust the project.
+# Launch ./codex-starter to use only this checkout's MCP configuration.
+
+approval_policy = "on-request"       # Codex asks before stepping outside the sandbox
+sandbox_mode = "workspace-write"     # may edit files in this repo, nothing else
+model_reasoning_effort = "medium"    # raise for hard debugging instead of "think harder" prompts
+plan_mode_reasoning_effort = "high"  # plan mode (/plan or Shift+Tab) thinks harder
+
+[sandbox_workspace_write]
+# Installs (uv add, npm install) will ask for approval. That's deliberate: say why when you approve.
+network_access = false
+
+# Version-correct library docs so the agent doesn't invent deprecated APIs.
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+startup_timeout_sec = 30
+
+[mcp_servers.ellie]
+command = "ellie"
+args = ["mcp"]
+
+[mcp_servers.openai_docs]
+url = "https://developers.openai.com/mcp"
+
+[mcp_servers.shadcn]
+command = "npx"
+args = ["-y", "shadcn@latest", "mcp"]
+startup_timeout_sec = 30

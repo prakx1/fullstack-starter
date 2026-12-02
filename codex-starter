@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Start Codex with private state for this checkout and its project MCP settings."""
+
+import hashlib
+import os
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+state_root = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
+checkout_id = hashlib.sha256(os.fsencode(root)).hexdigest()[:24]
+starter_state = state_root / "fullstack-starter" / checkout_id
+starter_state.mkdir(parents=True, exist_ok=True, mode=0o700)
+
+os.chdir(root)
+os.execvpe(
+    "codex",
+    ["codex", "--no-daemon", "--disable", "apps", "--disable", "plugins", *sys.argv[1:]],
+    {**os.environ, "CODEX_HOME": str(starter_state.resolve())},
+)

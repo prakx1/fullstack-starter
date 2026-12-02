@@ -1,0 +1,17 @@
+{
+  "description": "Quality gate: Codex can't finish a turn while lint or typecheck fail. Tests are left out on purpose so red/green TDD can stop on a failing test.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/stop_check.py\"",
+            "timeout": 120,
+            "statusMessage": "Quality gate: lint + typecheck"
+          }
+        ]
+      }
+    ]
+  }
+}

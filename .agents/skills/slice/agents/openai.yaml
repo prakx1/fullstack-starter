@@ -1,0 +1,5 @@
+interface:
+  display_name: "Slice"
+  short_description: "Build one SPEC task test-first"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec review"
+  short_description: "Fresh-eyes review against SPEC.md"
+policy:
+  allow_implicit_invocation: false

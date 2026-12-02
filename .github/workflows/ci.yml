@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          cd backend && uv sync
+          cd ../web && npm ci
+      - name: Lint, typecheck, test
+        run: |
+          cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run pytest
+          cd ../web && npm run -s typecheck && npm run -s build
+      - name: Evals (offline fake model)
+        run: cd backend && uv run python -m evals.run_evals

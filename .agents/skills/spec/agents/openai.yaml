@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spec"
+  short_description: "Interview me, then write SPEC.md"
+policy:
+  allow_implicit_invocation: false
